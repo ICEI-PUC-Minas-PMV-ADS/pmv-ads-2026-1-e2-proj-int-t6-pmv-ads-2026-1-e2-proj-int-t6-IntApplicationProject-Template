@@ -1,38 +1,53 @@
-# Programação de Funcionalidades (INCLUIR A PROGRAMAÇAÕ DE FUNCIONALIDADE EM PROFUNDIDADE)
+# Programação de Funcionalidades
 
-<span style="color:red">Pré-requisitos: <a href="2-Especificação do Projeto.md"> Especificação do Projeto</a></span>, <a href="3-Projeto de Interface.md"> Projeto de Interface</a>, <a href="4-Metodologia.md"> Metodologia</a>, <a href="3-Projeto de Interface.md"> Projeto de Interface</a>, <a href="5-Arquitetura da Solução.md"> Arquitetura da Solução</a>
+Nesta seção, detalhamos a implementação técnica do sistema, relacionando os requisitos funcionais aos artefatos de código produzidos em ASP.NET Core. A arquitetura utiliza uma abordagem híbrida com Razor Pages para fluxos de dados e MVC (Controllers/Views) para funcionalidades dinâmicas como o Chat e Doações, garantindo uma aplicação robusta e escalável.
 
-Nesta seção, a implementação do sistema descrita por meio dos requisitos funcionais e/ou não funcionais. Nesta seção, é essencial relacionar os requisitos atendidos com os artefatos criados (código fonte) e com o(s) responsável(is) pelo desenvolvimento de cada artefato a cada etapa. Nesta seção também deverão ser apresentadas, se necessário, as instruções para acesso e verificação da **implementação que deve estar funcional no ambiente de hospedagem, OBRIGATORIAMENTE, a partir da Etapa 03**.
+## 🛠️ Tecnologias Utilizadas
 
-**O que DEVE ser utilizado para o desenvolvimento da aplicação:**
-- Microsoft Visual Studio (IDE de Codificação)
-- HTML e CSS (frontend)
-- Javascript (frontend)
-- C# (backend)
-- MySQL ou SQLServer(Base de Dados)
-- Bootstrap (template responsivo para frontend)
-- Github (documentação e controle de versão)
+* **Framework Principal:** .NET 8.0/9.0 (ASP.NET Core).
+* **Comunicação em Tempo Real:** SignalR (WebSockets) para o chat instantâneo.
+* **Segurança e Autenticação:** ASP.NET Core Identity com suporte a **Roles** (Perfis de Acesso).
+* **Persistência de Dados:** Entity Framework Core com SQL Server.
+* **Front-end:** Razor Pages, Bootstrap 5 e JavaScript (Client-side SignalR).
+* **Serviços Complementares:** Mock Email Service para recuperação de senha e Azure Blob Storage para futura expansão de mídia.
 
-**O que NÃO PODE ser utilizado:**
-- Template React (e qualquer outro template - exceto o Bootstrap)
-- Qualquer outra liguagem de programação diferente de C#
+## 📋 Mapeamento de Funcionalidades
 
-A tabela a seguir é um exemplo de como ela deverá ser preenchida considerando os artefatos desenvolvidos.
+| ID | Descrição do Requisito | Artefatos Produzidos (Views/Controllers) | Responsável |
+|:---|:---|:---|:---|
+| **RF-001** | Criar conta de usuário | `Pages/CriarConta.cshtml`, `Models/Usuario.cs` | Arthur Eduardo A. Lobo |
+| **RF-002** | Gestão de Acesso (Login/Logout) | `Pages/Login.cshtml`, `Pages/Logout.cshtml` | Arthur Eduardo A. Lobo |
+| **RF-003** | Sistema de Avaliação (Reputação) | `Pages/Avaliacao/Index.cshtml`, `Models/Avaliacao.cs` | Arthur Eduardo A. Lobo |
+| **RF-004** | Chat de Apoio em Tempo Real | `ChatController.cs`, `ChatHub.cs`, `Views/Chat/Index.cshtml` | Arthur Eduardo A. Lobo |
+| **RF-005** | Visualizar Pedidos de Ajuda | `Pages/Solicitacoes/Index.cshtml`, `Pages/Dashboard.cshtml` | Arthur Eduardo A. Lobo |
+| **RF-006** | Realizar Oferta de Doação | `DoacoesController.cs`, `Models/Doacao.cs` | Arthur Eduardo A. Lobo |
+| **RF-007** | Gestão de Solicitações | `Pages/Solicitacoes/Criar.cshtml`, `Pages/Solicitacoes/Minhas.cshtml` | Arthur Eduardo A. Lobo |
+| **RF-008** | Histórico de Mensagens | `ChatController.cs (Ação Lista)`, `Views/Chat/Lista.cshtml` | Arthur Eduardo A. Lobo |
+| **RF-009** | Painel da Defesa Civil (Admin) | `Pages/Admin/Dashboard.cshtml`, `Pages/Admin/Dashboard.cshtml.cs` | Arthur Eduardo A. Lobo |
+| **RF-010** | Ciclo de Vida da Doação (Entrega) | `DoacoesController.cs (ConfirmarEntrega)`, `Views/Doacoes/Index.cshtml` | Arthur Eduardo A. Lobo |
+| **RF-011** | Recuperação de Senha | `Pages/EsqueciSenha.cshtml`, `Pages/RedefinirSenha.cshtml`, `SmtpEmailService.cs` | Arthur Eduardo A. Lobo |
+| **RF-012** | Gerenciar Perfil do Usuário | `Pages/Perfil/Index.cshtml`, `Models/Usuario.cs` | Arthur Eduardo A. Lobo |
+| **RF-013** | Relatórios e Focos de Crise | `Pages/Admin/Dashboard.cshtml` | Arthur Eduardo A. Lobo |
+| **RF-014** | Realizar pedido de ajuda | `Pages/Solicitacoes/Criar.cshtml`, `Models/Solicitacao.cs` | Arthur Eduardo A. Lobo |
 
-|ID    | Descrição do Requisito  | Artefatos produzidos | Aluno(a) responsável |
-|------|-----------------------------------------|----|----|
-|RF-001| A aplicação deve permitir que o usuário avalie uma agência de intercâmbio com base na sua experiência| |  |
-|RF-002| A aplicação deve permitir que o usuário inclua comentários ao fazer uma avaliação de uma agência de intercâmbio     |  |  |
-|RF-003| A aplicação deve permitir que o usuário consulte todas as agências de intercâmbio cadastradas ordenando-as com base em suas notas |  |  |
+---
 
+## 🚀 Instruções de Acesso
 
-# Instruções de acesso
+A aplicação está preparada para execução local e publicação em ambiente Microsoft Azure.
 
-Não deixe de informar o link onde a aplicação estiver disponível para acesso (por exemplo: https://adota-pet.herokuapp.com/src/index.html).
+* **Repositório GitHub:** [Link do Projeto](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e2-proj-int-t6-conexao-solidaria.git)
+* **Link da Aplicação (Azure):** [https://conexaosolidaria.azurewebsites.net](https://conexaosolidaria.azurewebsites.net)
 
-Se houver usuário de teste, o login e a senha também deverão ser informados aqui (por exemplo: usuário - admin / senha - admin).
+### Contas de Teste
 
-O link e o usuário/senha descritos acima são apenas exemplos de como tais informações deverão ser apresentadas.
+| Perfil | Usuário | Senha | Funcionalidade Teste |
+|:---|:---|:---| :---|
+| **Defesa Civil (Admin)** | `admin@defesacivil.gov.br` | `Admin@2026` | Acesso ao Painel de Focos de Crise e Estatísticas. |
+| **Usuário de Teste** | `teste@conexaosolidaria.app` | `Teste@2026` | Realizar doações, usar o Chat e avaliar usuários. |
+| **Usuário Beneficiário** | `maria.silva@example.com` | `Maria@2026` | Criar solicitações de ajuda e receber doações. |
+
+---
 
 > **Links Úteis**:
 >
